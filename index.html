@@ -8,7 +8,18 @@
   <script src="confetti.js" defer></script>
 </head>
 <body>
-  <main id="top">
+  <section class="countdown-panel" aria-labelledby="countdown-title">
+    <h1 id="countdown-title">The birthday surprise opens in</h1>
+    <dl class="countdown">
+      <div><dt>Days</dt><dd data-unit="days">--</dd></div>
+      <div><dt>Hours</dt><dd data-unit="hours">--</dd></div>
+      <div><dt>Minutes</dt><dd data-unit="minutes">--</dd></div>
+      <div><dt>Seconds</dt><dd data-unit="seconds">--</dd></div>
+    </dl>
+    <p><time datetime="2026-12-02T00:00:00+08:00">December 2, 2026 at midnight</time> · Philippine time</p>
+    <noscript><p>Enable JavaScript to see the countdown and reveal the birthday surprise.</p></noscript>
+  </section>
+  <main id="top" hidden>
     <section class="hero" aria-labelledby="greeting">
       <header class="site-header">
         <a class="wordmark" href="#top">Birthday post <span aria-hidden="true">✦</span></a>
@@ -25,8 +36,8 @@
           <a class="button open-letter" href="#letter">Open your letter</a>
         </div>
         <figure class="photo-frame">
-          <!-- Replace this placeholder with your photo. -->
-          <div class="photo-placeholder"><span aria-hidden="true">♡</span>Your photo goes here</div>
+          <img src="birthday-portrait.jpeg" width="1080" height="1440"
+               alt="Outdoor selfie wearing a black cap">
           <figcaption>Someone worth celebrating</figcaption>
         </figure>
       </div>
@@ -43,24 +54,31 @@
           </span>
         </summary>
         <article class="letter" aria-labelledby="letter-title">
-          <h2 id="letter-title">A little birthday letter</h2>
-          <p>I hope you get to spend today doing the things you love, with people who make you laugh until your cheeks hurt.</p>
-          <p>And when the party’s over, I hope there’s still a slice of cake left for breakfast.</p>
+          <h2 id="letter-title">Happy Birthday Justine</h2>
+          <p>Wishing you a day filled with <i>love, laughter,</i> and all the little things that make you happy</p>
+          <p>May your December birthday be filled with warmth, joy, and beautiful moments. As the year comes to a close, may new beginnings bring you closer to your dreams and fill your life with endless blessings.</p>
+          <p>Here’s to a joyful December birthday and an amazing year ahead filled with happiness, success, and beautiful memories!</p>
           <a href="#cake">Time for cake</a>
         </article>
       </details>
     </section>
-    <section class="celebration" id="cake" aria-labelledby="cake-title">
-      <img class="cake" src="birthday-cake.png" width="1024" height="1024"
-           alt="Chocolate-drip birthday cake topped with cherries and rainbow sprinkles">
-      <div>
-        <h2 id="cake-title">Make a wish</h2>
-        <button class="button wish" type="button">Make a wish!</button>
-        <p class="wish-message" role="status"></p>
-        <details class="gift" hidden>
-          <summary>🎁 Unwrap your gift</summary>
-          <p class="gift-note">One last wish for you. May this next year give you something to look forward to, something to laugh about, and plenty of reasons to celebrate.</p>
-        </details>
+    <section class="cake-panel" id="cake" aria-labelledby="cake-title">
+      <div class="celebration">
+        <img class="cake" src="birthday-cake.png" width="1024" height="1024"
+             alt="Chocolate-drip birthday cake topped with cherries and rainbow sprinkles">
+        <div>
+          <h2 id="cake-title">Make a wish</h2>
+          <button class="button wish" type="button">Make a wish!</button>
+          <p class="wish-message" role="status"></p>
+          <details class="gift" hidden>
+            <summary>🎁 Unwrap your gift</summary>
+            <audio class="gift-audio" controls preload="none" aria-label="Birthday recording">
+              <source src="birthday-recording.m4a" type="audio/mp4">
+              <a href="birthday-recording.m4a">Download the birthday recording</a>
+            </audio>
+            <p class="gift-note">One last wish for you. May this next year give you something to look forward to, something to laugh about, and plenty of reasons to celebrate.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>

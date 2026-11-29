@@ -1,3 +1,32 @@
+const countdownPanel = document.querySelector(".countdown-panel");
+const birthdayPage = document.querySelector("main");
+const birthdayStart = Date.parse(countdownPanel.querySelector("time").dateTime);
+const countdownUnits = [
+  [countdownPanel.querySelector('[data-unit="days"]'), 86400],
+  [countdownPanel.querySelector('[data-unit="hours"]'), 3600],
+  [countdownPanel.querySelector('[data-unit="minutes"]'), 60],
+  [countdownPanel.querySelector('[data-unit="seconds"]'), 1]
+];
+
+function updateCountdown() {
+  const remaining = birthdayStart - Date.now();
+  if (remaining <= 0) {
+    countdownPanel.hidden = true;
+    birthdayPage.hidden = false;
+    return;
+  }
+
+  let seconds = Math.ceil(remaining / 1000);
+  for (const [display, unit] of countdownUnits) {
+    display.textContent = String(Math.floor(seconds / unit)).padStart(2, "0");
+    seconds %= unit;
+  }
+
+  window.setTimeout(updateCountdown, remaining % 1000 || 1000);
+}
+
+updateCountdown();
+
 const envelope = document.querySelector(".envelope");
 const envelopeToggle = envelope.querySelector("summary");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -40,8 +69,20 @@ const wishButton = document.querySelector(".wish");
 const wishMessage = document.querySelector(".wish-message");
 const confetti = document.querySelector(".confetti");
 const gift = document.querySelector(".gift");
+const giftAudio = gift.querySelector("audio");
 const colors = ["#ec7799", "#ffb13b", "#8652a5", "#22a99a", "#437dd4"];
 let cleanup;
+
+gift.querySelector("summary").addEventListener("click", () => {
+  if (gift.open) {
+    giftAudio.pause();
+    return;
+  }
+
+  giftAudio.play().catch(() => {
+    // The visible audio controls remain available if the browser blocks playback.
+  });
+});
 
 wishButton.addEventListener("click", () => {
   wishMessage.textContent = "May your wish come true!";

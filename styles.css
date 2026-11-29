@@ -18,6 +18,48 @@ body {
 a { color: var(--berry); }
 :focus-visible { outline: 2px solid var(--berry); outline-offset: 5px; }
 
+.countdown-panel:not([hidden]) {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 24px 12px;
+  text-align: center;
+}
+
+.countdown-panel h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  letter-spacing: -.035em;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 16px);
+  width: min(100%, 520px);
+  margin: 0;
+}
+
+.countdown > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 12px 2px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.countdown dt { font-size: clamp(.75rem, 2.5vw, 1rem); }
+.countdown dd {
+  margin: 0;
+  color: var(--berry);
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
 main {
   width: min(1080px, calc(100% - 40px));
   margin-inline: auto;
@@ -100,21 +142,15 @@ h2 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.04em; }
   transform: rotate(-7deg);
 }
 
-.photo-placeholder, .photo-frame img {
+.photo-frame img {
+  display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center top;
 }
 
-.photo-frame img { display: block; object-fit: cover; }
-.photo-placeholder {
-  display: grid;
-  place-content: center;
-  text-align: center;
-  background: #eed2d7;
-  color: #703149;
-}
-
-.photo-placeholder span { font: 4rem/1 Georgia, serif; }
 figcaption { padding: 9px 0; text-align: center; font: italic 1.1rem Georgia, serif; }
 
 .letter-panel {
@@ -124,7 +160,7 @@ figcaption { padding: 9px 0; text-align: center; font: italic 1.1rem Georgia, se
 }
 
 .envelope {
-  --envelope-height: clamp(150px, 38vw, 208px);
+  --envelope-height: clamp(165px, 44vw, 254px);
   position: relative;
   isolation: isolate;
   width: min(100%, 600px);
@@ -134,7 +170,7 @@ figcaption { padding: 9px 0; text-align: center; font: italic 1.1rem Georgia, se
   position: relative;
   display: grid;
   place-items: center;
-  width: min(100%, 400px);
+  width: min(100%, 508px);
   height: var(--envelope-height);
   margin-inline: auto;
   list-style: none;
@@ -194,7 +230,7 @@ figcaption { padding: 9px 0; text-align: center; font: italic 1.1rem Georgia, se
   position: relative;
   z-index: 1;
   margin: 0 auto;
-  padding: clamp(24px, 7vw, 66px);
+  padding: clamp(28px, 6vw, 66px);
   padding-bottom: clamp(46px, 8vw, 66px);
   background: var(--paper);
   border: 1px solid var(--line);
@@ -212,6 +248,12 @@ figcaption { padding: 9px 0; text-align: center; font: italic 1.1rem Georgia, se
   color: white;
 }
 
+.cake-panel {
+  display: grid;
+  align-content: center;
+  padding-block: clamp(24px, 6vh, 70px);
+}
+
 .celebration {
   padding: clamp(20px, 5vw, 56px);
   border-radius: 24px;
@@ -225,12 +267,43 @@ figcaption { padding: 9px 0; text-align: center; font: italic 1.1rem Georgia, se
 .wish:hover { background: #fff0f2; }
 .wish-message:empty { display: none; }
 .gift summary { cursor: pointer; font-weight: 700; }
+.gift-audio { display: block; max-width: 100%; margin-top: 12px; }
 .gift-note { max-width: 38ch; }
 
 @media (max-width: 640px) {
   .hero-content, .celebration { grid-template-columns: 1fr; }
   .photo-frame { width: min(90%, 330px, 34vh); }
   .cake { width: min(100%, 50vh); margin-inline: auto; }
+}
+
+@media (min-width: 800px) {
+  .envelope {
+    --letter-gap: clamp(32px, 5vw, 64px);
+    --column-width: calc((100% - var(--letter-gap)) / 2);
+    width: min(100%, 1080px);
+  }
+
+  .envelope-toggle { width: var(--column-width); }
+
+  .envelope[open] {
+    min-height: var(--envelope-height);
+    padding-bottom: 0;
+    display: grid;
+    align-content: center;
+  }
+
+  .envelope[open] .envelope-toggle {
+    inset: 50% auto auto 0;
+    margin: 0;
+    translate: 0 -50%;
+  }
+
+  .letter {
+    margin: 0 0 0 calc(var(--column-width) + var(--letter-gap));
+    padding: clamp(26px, 3.5vw, 48px);
+  }
+
+  .letter h2 { font-size: clamp(2rem, 3.7vw, 3.5rem); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -240,6 +313,38 @@ figcaption { padding: 9px 0; text-align: center; font: italic 1.1rem Georgia, se
   .envelope[open] .letter { animation: lift-letter 480ms 260ms ease-out backwards; }
   .envelope.is-closing .letter { animation: tuck-letter 420ms ease-in both; }
   .envelope.is-closing .envelope-flap { animation: close-flap 320ms 420ms ease-in-out both; }
+}
+
+@media (min-width: 800px) and (prefers-reduced-motion: no-preference) {
+  .envelope[open] .envelope-toggle { animation: shift-envelope 260ms ease-out; }
+  .envelope[open] .letter { animation: pop-letter 540ms 260ms ease-out backwards; }
+  .envelope.is-closing .letter { animation: pop-letter 420ms ease-in reverse both; }
+  .envelope.is-closing .envelope-toggle { animation: reset-envelope 260ms 740ms ease-in both; }
+}
+
+@keyframes shift-envelope {
+  from { transform: translateX(calc(50% + var(--letter-gap) / 2)); }
+}
+
+@keyframes reset-envelope {
+  to { transform: translateX(calc(50% + var(--letter-gap) / 2)); }
+}
+
+@keyframes pop-letter {
+  from {
+    opacity: 0;
+    transform: translate(calc(-100% - var(--letter-gap)), 35%) scale(.35);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(calc(-65% - var(--letter-gap)), -24%) scale(.76);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
 }
 
 @keyframes open-flap {
