@@ -1,8 +1,45 @@
+const envelope = document.querySelector(".envelope");
+const envelopeToggle = envelope.querySelector("summary");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let closingLetter;
+
+document.querySelector(".open-letter").addEventListener("click", () => {
+  closingLetter = undefined;
+  envelope.classList.remove("is-closing");
+  envelope.open = true;
+});
+
+envelopeToggle.addEventListener("click", async (event) => {
+  if (!envelope.open || reducedMotion.matches) return;
+
+  event.preventDefault();
+  if (closingLetter) return;
+
+  const closeRequest = {};
+  closingLetter = closeRequest;
+  const waitForAnimation = () => Promise.allSettled(
+    envelope.getAnimations({ subtree: true }).map((animation) => animation.finished)
+  );
+
+  await waitForAnimation();
+  if (closingLetter !== closeRequest) return;
+
+  envelope.classList.add("is-closing");
+  await waitForAnimation();
+  if (closingLetter !== closeRequest) return;
+
+  if (envelope.querySelector(".letter").contains(document.activeElement)) {
+    envelopeToggle.focus({ preventScroll: true });
+  }
+  envelope.open = false;
+  envelope.classList.remove("is-closing");
+  closingLetter = undefined;
+});
+
 const wishButton = document.querySelector(".wish");
 const wishMessage = document.querySelector(".wish-message");
 const confetti = document.querySelector(".confetti");
 const gift = document.querySelector(".gift");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const colors = ["#ec7799", "#ffb13b", "#8652a5", "#22a99a", "#437dd4"];
 let cleanup;
 

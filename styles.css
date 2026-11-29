@@ -18,7 +18,7 @@ body {
 a { color: var(--berry); }
 :focus-visible { outline: 2px solid var(--berry); outline-offset: 5px; }
 
-.site-header, main {
+main {
   width: min(1080px, calc(100% - 40px));
   margin-inline: auto;
 }
@@ -37,14 +37,25 @@ a { color: var(--berry); }
 .site-header a:hover { text-decoration: underline; }
 .wordmark { color: var(--ink); font: bold 1.25rem Georgia, serif; }
 
-.hero, .celebration {
+main > section { min-height: 100vh; }
+
+.hero {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-content, .celebration {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
+  align-content: center;
   gap: clamp(28px, 7vw, 90px);
 }
 
-.hero { padding: clamp(52px, 9vw, 105px) 0; }
+.hero-content {
+  flex: 1;
+  padding-block: clamp(24px, 6vh, 70px);
+}
 .dedication { color: var(--berry); font-weight: 700; }
 h1, h2 { margin: 0; font-family: Georgia, serif; line-height: 1; }
 h1 { font-size: clamp(3.35rem, 10vw, 7.5rem); letter-spacing: -.07em; }
@@ -106,10 +117,85 @@ h2 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.04em; }
 .photo-placeholder span { font: 4rem/1 Georgia, serif; }
 figcaption { padding: 9px 0; text-align: center; font: italic 1.1rem Georgia, serif; }
 
+.letter-panel {
+  display: grid;
+  place-items: center;
+  padding-block: clamp(24px, 6vh, 70px);
+}
+
+.envelope {
+  --envelope-height: clamp(150px, 38vw, 208px);
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 600px);
+}
+
+.envelope-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 400px);
+  height: var(--envelope-height);
+  margin-inline: auto;
+  list-style: none;
+  cursor: pointer;
+  background: #d8788b;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px #421e3324;
+}
+
+.envelope-toggle::-webkit-details-marker { display: none; }
+
+.envelope-flap, .envelope-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.envelope-flap {
+  z-index: 3;
+  background: #f6b9c3;
+  clip-path: polygon(0 0, 100% 0, 50% 67%);
+  transform-origin: top center;
+}
+
+.envelope-pocket {
+  z-index: 2;
+  background: linear-gradient(148deg, #e895a6 50%, #efacb8 50%);
+  clip-path: polygon(0 0, 50% 61%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-label {
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  font-weight: 700;
+}
+
+.envelope-close-label, .envelope[open] .envelope-open-label { display: none; }
+.envelope[open] .envelope-close-label { display: inline; }
+
+.envelope[open] { padding-bottom: calc(var(--envelope-height) - 22px); }
+
+.envelope[open] .envelope-toggle {
+  position: absolute;
+  inset: auto 0 0;
+}
+
+.envelope[open] .envelope-flap {
+  z-index: 0;
+  transform: perspective(850px) rotateX(180deg);
+}
+
 .letter {
-  max-width: 720px;
-  margin: 0 auto clamp(36px, 8vw, 90px);
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
   padding: clamp(24px, 7vw, 66px);
+  padding-bottom: clamp(46px, 8vw, 66px);
   background: var(--paper);
   border: 1px solid var(--line);
   box-shadow: 4px 5px 0 #e8babe;
@@ -121,14 +207,12 @@ figcaption { padding: 9px 0; text-align: center; font: italic 1.1rem Georgia, se
   place-items: center;
   width: 42px;
   height: 42px;
-  margin-bottom: 18px;
   border-radius: 50%;
   background: var(--berry);
   color: white;
 }
 
 .celebration {
-  margin-bottom: 44px;
   padding: clamp(20px, 5vw, 56px);
   border-radius: 24px;
   background: #4a2335;
@@ -144,12 +228,48 @@ figcaption { padding: 9px 0; text-align: center; font: italic 1.1rem Georgia, se
 .gift-note { max-width: 38ch; }
 
 @media (max-width: 640px) {
-  .hero, .celebration { grid-template-columns: 1fr; }
-  .photo-frame { width: min(90%, 330px); }
+  .hero-content, .celebration { grid-template-columns: 1fr; }
+  .photo-frame { width: min(90%, 330px, 34vh); }
+  .cake { width: min(100%, 50vh); margin-inline: auto; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+
+  .envelope[open] .envelope-flap { animation: open-flap 360ms ease-in-out both; }
+  .envelope[open] .letter { animation: lift-letter 480ms 260ms ease-out backwards; }
+  .envelope.is-closing .letter { animation: tuck-letter 420ms ease-in both; }
+  .envelope.is-closing .envelope-flap { animation: close-flap 320ms 420ms ease-in-out both; }
+}
+
+@keyframes open-flap {
+  from { transform: perspective(850px) rotateX(0); z-index: 3; }
+  to { transform: perspective(850px) rotateX(180deg); }
+}
+
+@keyframes close-flap {
+  from { transform: perspective(850px) rotateX(180deg); }
+  to { transform: perspective(850px) rotateX(0); z-index: 3; }
+}
+
+@keyframes lift-letter {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(0 0 100%);
+  }
+
+  to {
+    transform: translateY(0);
+    clip-path: inset(0 -6px -6px);
+  }
+}
+
+@keyframes tuck-letter {
+  from { clip-path: inset(0 -6px -6px); }
+  to {
+    transform: translateY(100%);
+    clip-path: inset(0 0 100%);
+  }
 }
 .confetti {
   position: fixed;

@@ -8,33 +8,47 @@
   <script src="confetti.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="#top">Birthday post <span aria-hidden="true">✦</span></a>
-    <nav aria-label="Birthday surprises">
-      <a href="#letter">Letter</a>
-      <a href="#cake">Cake</a>
-    </nav>
-  </header>
   <main id="top">
     <section class="hero" aria-labelledby="greeting">
-      <div class="intro">
-        <p class="dedication">For you, on your day</p>
-        <h1 id="greeting">Happy <em>birthday!</em></h1>
-        <p>Here’s to good cake, big laughs, and a year full of moments you’ll want to remember.</p>
-        <a class="button" href="#letter">Open your letter</a>
+      <header class="site-header">
+        <a class="wordmark" href="#top">Birthday post <span aria-hidden="true">✦</span></a>
+        <nav aria-label="Birthday surprises">
+          <a href="#letter">Letter</a>
+          <a href="#cake">Cake</a>
+        </nav>
+      </header>
+      <div class="hero-content">
+        <div class="intro">
+          <p class="dedication">For you, on your day</p>
+          <h1 id="greeting">Happy <em>birthday!</em></h1>
+          <p>Here’s to good cake, big laughs, and a year full of moments you’ll want to remember.</p>
+          <a class="button open-letter" href="#letter">Open your letter</a>
+        </div>
+        <figure class="photo-frame">
+          <!-- Replace this placeholder with your photo. -->
+          <div class="photo-placeholder"><span aria-hidden="true">♡</span>Your photo goes here</div>
+          <figcaption>Someone worth celebrating</figcaption>
+        </figure>
       </div>
-      <figure class="photo-frame">
-        <!-- Replace this placeholder with your photo. -->
-        <div class="photo-placeholder"><span aria-hidden="true">♡</span>Your photo goes here</div>
-        <figcaption>Someone worth celebrating</figcaption>
-      </figure>
     </section>
-    <section class="letter" id="letter" aria-labelledby="letter-title">
-      <span class="seal" aria-hidden="true">♥</span>
-      <h2 id="letter-title">A little birthday letter</h2>
-      <p>I hope you get to spend today doing the things you love, with people who make you laugh until your cheeks hurt.</p>
-      <p>And when the party’s over, I hope there’s still a slice of cake left for breakfast.</p>
-      <a href="#cake">Time for cake</a>
+    <section class="letter-panel" id="letter" aria-label="Birthday letter">
+      <details class="envelope">
+        <summary class="envelope-toggle">
+          <span class="envelope-flap" aria-hidden="true"></span>
+          <span class="envelope-pocket" aria-hidden="true"></span>
+          <span class="envelope-label">
+            <span class="seal" aria-hidden="true">♥</span>
+            <span class="envelope-open-label">Open your letter</span>
+            <span class="envelope-close-label">Close your letter</span>
+          </span>
+        </summary>
+        <article class="letter" aria-labelledby="letter-title">
+          <h2 id="letter-title">A little birthday letter</h2>
+          <p>I hope you get to spend today doing the things you love, with people who make you laugh until your cheeks hurt.</p>
+          <p>And when the party’s over, I hope there’s still a slice of cake left for breakfast.</p>
+          <a href="#cake">Time for cake</a>
+        </article>
+      </details>
     </section>
     <section class="celebration" id="cake" aria-labelledby="cake-title">
       <img class="cake" src="birthday-cake.png" width="1024" height="1024"
